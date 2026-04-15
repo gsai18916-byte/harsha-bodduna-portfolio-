@@ -1,0 +1,138 @@
+[
+  {
+    "source_name": " book cover",
+    "display_name": "Book Cover",
+    "slug": "book-cover",
+    "count": 2,
+    "cover": "archive_assets/book-cover/50362464-book-mockup-30-copyfdhdfhdf.jpg",
+    "images": [
+      "archive_assets/book-cover/50362464-book-mockup-30-copyfdhdfhdf.jpg",
+      "archive_assets/book-cover/nov-9503.jpg"
+    ]
+  },
+  {
+    "source_name": "Broucher",
+    "display_name": "Brochures",
+    "slug": "brochures",
+    "count": 6,
+    "cover": "archive_assets/brochures/01.jpg",
+    "images": [
+      "archive_assets/brochures/01.jpg",
+      "archive_assets/brochures/011111.jpg",
+      "archive_assets/brochures/022.jpg",
+      "archive_assets/brochures/419483398-1e240d4d-3692-4bff-b5f4-c324a7e8dad7-copyytjytj.jpg",
+      "archive_assets/brochures/7910668-981-copyhgjhgjhgj.jpg",
+      "archive_assets/brochures/ghjjghj.jpg"
+    ]
+  },
+  {
+    "source_name": "Hand Work art",
+    "display_name": "Handwork Art",
+    "slug": "handwork-art",
+    "count": 8,
+    "cover": "archive_assets/handwork-art/01.jpg",
+    "images": [
+      "archive_assets/handwork-art/01.jpg",
+      "archive_assets/handwork-art/0222222.jpg",
+      "archive_assets/handwork-art/03333.jpg",
+      "archive_assets/handwork-art/0444444.jpg",
+      "archive_assets/handwork-art/0555555555.jpg",
+      "archive_assets/handwork-art/06666666666666666666.jpg",
+      "archive_assets/handwork-art/0777777777777.jpg",
+      "archive_assets/handwork-art/screenshot-4503.png"
+    ]
+  },
+  {
+    "source_name": "Hyd zoological project",
+    "display_name": "Hyderabad Zoological Project",
+    "slug": "hyderabad-zoological-project",
+    "count": 2,
+    "cover": "archive_assets/hyderabad-zoological-project/01.jpg",
+    "images": [
+      "archive_assets/hyderabad-zoological-project/01.jpg",
+      "archive_assets/hyderabad-zoological-project/02.jpg"
+    ]
+  },
+  {
+    "source_name": "illustrations",
+    "display_name": "Illustrations",
+    "slug": "illustrations",
+    "count": 3,
+    "cover": "archive_assets/illustrations/01.jpg",
+    "images": [
+      "archive_assets/illustrations/01.jpg",
+      "archive_assets/illustrations/02.jpg",
+      "archive_assets/illustrations/03.jpg"
+    ]
+  },
+  {
+    "source_name": "logo",
+    "display_name": "Logos",
+    "slug": "logos",
+    "count": 12,
+    "cover": "archive_assets/logos/01.jpg",
+    "images": [
+      "archive_assets/logos/01.jpg",
+      "archive_assets/logos/02.jpg",
+      "archive_assets/logos/03.jpg",
+      "archive_assets/logos/04.jpg",
+      "archive_assets/logos/06-1.png",
+      "archive_assets/logos/08-3.jpg",
+      "archive_assets/logos/08.jpg",
+      "archive_assets/logos/101010-2.png",
+      "archive_assets/logos/101010.jpg",
+      "archive_assets/logos/9-3.png",
+      "archive_assets/logos/9.png",
+      "archive_assets/logos/mockup-01.jpg"
+    ]
+  },
+  {
+    "source_name": "Posters",
+    "display_name": "Posters",
+    "slug": "posters",
+    "count": 3,
+    "cover": "archive_assets/posters/01.jpg",
+    "images": [
+      "archive_assets/posters/01.jpg",
+      "archive_assets/posters/02.jpg",
+      "archive_assets/posters/03.png"
+    ]
+  },
+  {
+    "source_name": "Social Medai Poster",
+    "display_name": "Social Media Posters",
+    "slug": "social-media-posters",
+    "count": 17,
+    "cover": "archive_assets/social-media-posters/01.png",
+    "images": [
+      "archive_assets/social-media-posters/01.png",
+      "archive_assets/social-media-posters/02.png",
+      "archive_assets/social-media-posters/03.png",
+      "archive_assets/social-media-posters/04.png",
+      "archive_assets/social-media-posters/05.png",
+      "archive_assets/social-media-posters/55566666.jpg",
+      "archive_assets/social-media-posters/poster-01101.jpg",
+      "archive_assets/social-media-posters/screenshot-4489.png",
+      "archive_assets/social-media-posters/screenshot-4491.png",
+      "archive_assets/social-media-posters/screenshot-4492.png",
+      "archive_assets/social-media-posters/screenshot-4493.png",
+      "archive_assets/social-media-posters/screenshot-4494.png",
+      "archive_assets/social-media-posters/screenshot-4495.png",
+      "archive_assets/social-media-posters/screenshot-4496.png",
+      "archive_assets/social-media-posters/screenshot-4497.png",
+      "archive_assets/social-media-posters/screenshot-4498.png",
+      "archive_assets/social-media-posters/screenshot-4502.png"
+    ]
+  },
+  {
+    "source_name": "tirumala tieupathi devasthanam project",
+    "display_name": "Tirumala Tirupati Devasthanam Project",
+    "slug": "tirumala-tirupati-devasthanam-project",
+    "count": 2,
+    "cover": "archive_assets/tirumala-tirupati-devasthanam-project/t-1-ppp.jpg",
+    "images": [
+      "archive_assets/tirumala-tirupati-devasthanam-project/t-1-ppp.jpg",
+      "archive_assets/tirumala-tirupati-devasthanam-project/t-1st-floor-2222-ppp.jpg"
+    ]
+  }
+]

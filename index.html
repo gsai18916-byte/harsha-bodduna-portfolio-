@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harsha Bodduna — Designer &amp; Visual Storyteller</title>
+  <meta name="description" content="Portfolio of Harsha Bodduna — designer, motion creative, and visual storyteller blending strategy, film, and design.">
+  <link rel="icon" href="data:,">
+
+  <!-- Google Fonts: Inter + Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.15/dist/lenis.min.js"></script>
+
+<style>
+    /* ============================================================
+       DESIGN TOKENS & RESET
+    ============================================================ */
+    :root {
+      --bg:          #080808;
+      --bg-card:     #111111;
+      --bg-card-hover: #161616;
+      --amber:       #FFFFFF;
+      --amber-dim:   #CFCFCF;
+      --amber-glow:  rgba(255,255,255,0.1);
+      --white:       #FFFFFF;
+      --grey-1:      #EBEBEB;
+      --grey-2:      #999999;
+      --grey-3:      #444444;
+      --grey-4:      #222222;
+      --border:      rgba(255,255,255,0.07);
+      --radius:      12px;
+      --radius-lg:   20px;
+      --font:        'Inter', sans-serif;
+      --font-display:'Space Grotesk', sans-serif;
+      --transition:  0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+       NOISE TEXTURE OVERLAY
+    ============================================================ */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.025;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ============================================================
+       TYPOGRAPHY SCALE
+    ============================================================ */
+    h1 { font-size: clamp(2.8rem, 7vw, 6.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; overflow: visible; }
+    h2 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+    h3 { font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 600; line-height: 1.3; }
+    h4 { font-size: 0.95rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grey-2); }
+    p  { font-size: 1rem; font-weight: 400; color: var(--grey-2); }
+
+    .amber { color: var(--amber); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    /* ============================================================
+       SCROLLBAR
+    ============================================================ */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--amber-dim); border-radius: 2px; }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.2rem 4vw;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.4s, backdrop-filter 0.4s, border-bottom 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(8,8,8,0.96);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-size: 1rem; font-weight: 700; letter-spacing: -0.02em;
+      text-decoration: none; color: var(--white);
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .nav-logo-mark {
+      width: 34px; height: 34px;
+      background: var(--amber);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 800; color: #000;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.875rem; font-weight: 500;
+      color: var(--grey-2); text-decoration: none;
+      transition: color var(--transition);
+      letter-spacing: 0.02em;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--amber); color: #000 !important;
+      padding: 0.5rem 1.2rem; border-radius: 6px;
+      font-weight: 600 !important;
+      transition: background var(--transition), transform var(--transition) !important;
+    }
+    .nav-cta:hover { background: #d9d9d9 !important; transform: translateY(-1px); }
+    /* Nav scroll-spy active state */
+    .nav-links a.nav-active { color: var(--amber) !important; }
+    .nav-links a.nav-active.nav-cta { color: #000 !important; }
+
+
+    /* Mobile menu toggle */
+    .nav-hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nav-hamburger span {
+      display: block; width: 24px; height: 2px; background: var(--white);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .nav-hamburger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.is-open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 4vw;
+      gap: 4vw;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 70% 50%, rgba(255,255,255,0.06) 0%, transparent 70%),
+                  radial-gradient(ellipse 40% 50% at 20% 80%, rgba(255,255,255,0.04) 0%, transparent 60%);
+    }
+    .hero-grid-lines {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content { position: relative; z-index: 2; padding-top: 6rem; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--amber);
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block;
+      width: 30px; height: 1px; background: var(--amber);
+    }
+    .hero-title { margin-bottom: 1.2rem; overflow: visible; padding-bottom: 0.1em; }
+    .hero-title .word { display: inline-block; overflow: visible; padding-bottom: 0.08em; }
+    .hero-title .char { display: inline-block; }
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.8vw, 1.25rem);
+      font-weight: 300; color: var(--grey-2);
+      max-width: 520px; margin-bottom: 2.5rem;
+      line-height: 1.75;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.8rem 1.8rem; border-radius: 8px;
+      font-size: 0.9rem; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+      transition: all var(--transition);
+      border: none;
+    }
+    .btn-primary {
+      background: var(--amber); color: #000;
+    }
+    .btn-primary:hover { background: #d9d9d9; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,255,255,0.3); }
+    .btn-ghost {
+      background: transparent; color: var(--white);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--grey-3); background: var(--bg-card); transform: translateY(-2px); }
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3rem;
+      padding-top: 2rem; border-top: 1px solid var(--border);
+    }
+    .stat-number { font-size: 2rem; font-weight: 800; color: var(--white); line-height: 1; }
+    .stat-label { font-size: 0.8rem; color: var(--grey-2); margin-top: 0.2rem; }
+
+    /* Hero image side */
+    .hero-visual {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      align-self: stretch;
+      padding-top: 6rem;
+    }
+    .hero-image-shell {
+      position: relative;
+      width: min(480px, 45vw);
+    }
+    .hero-image-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+    }
+    .hero-image-wrapper img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .hero-image-glow {
+      position: absolute; inset: -2px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--amber) 0%, transparent 40%, transparent 60%, var(--amber-dim) 100%);
+      opacity: 0.3;
+      z-index: -1;
+    }
+
+    /* ============================================================
+       SECTION COMMONS
+    ============================================================ */
+    section { padding: 7rem 4vw; position: relative; }
+    .section-header { margin-bottom: 4rem; }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--amber);
+      margin-bottom: 0.8rem;
+    }
+    .section-tag::after {
+      content: ''; display: block;
+      width: 24px; height: 1px; background: var(--amber);
+    }
+    .section-title { margin-bottom: 1rem; }
+    .section-subtitle { max-width: 560px; }
+    .divider { height: 1px; background: var(--border); margin: 0 4vw; }
+
+    /* ============================================================
+       ABOUT
+    ============================================================ */
+    #about { background: linear-gradient(180deg, var(--bg) 0%, #0c0c0c 100%); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr;
+      max-width: 720px;
+    }
+    .about-text p {
+      font-size: 1.05rem; line-height: 1.85;
+      color: var(--grey-1); margin-bottom: 1.5rem;
+    }
+    .about-text p span { color: var(--amber); font-weight: 500; }
+
+    /* ============================================================
+       WORK SECTION
+    ============================================================ */
+    #work { padding-top: 5rem; }
+
+    .portfolio-overview {
+      margin-bottom: 2.5rem;
+    }
+    .portfolio-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+    .portfolio-metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: var(--amber);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .portfolio-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .portfolio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.7rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--grey-1);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all var(--transition);
+    }
+    .portfolio-pill span {
+      min-width: 1.8rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      color: var(--amber);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .portfolio-pill:hover {
+      color: var(--white);
+      border-color: rgba(255,255,255,0.32);
+      transform: translateY(-1px);
+    }
+    .collection-card {
+      scroll-margin-top: 110px;
+    }
+    .collection-image-wrap {
+      aspect-ratio: 5 / 4;
+      background: var(--grey-4);
+    }
+    .collection-image-wrap img {
+      object-position: center top;
+    }
+
+    /* ============================================================
+       PROJECT GRID
+    ============================================================ */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      position: relative;
+    }
+    .project-card:hover {
+      border-color: rgba(255,255,255,0.35);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.1);
+    }
+    .card-image-wrap {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      position: relative;
+    }
+    .card-image-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+      display: block;
+    }
+    .project-card:hover .card-image-wrap img { transform: scale(1.07); }
+    .card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,0.85) 0%, transparent 50%);
+      opacity: 0; transition: opacity var(--transition);
+      display: flex; align-items: flex-end; padding: 1.2rem;
+    }
+    .project-card:hover .card-overlay { opacity: 1; }
+    .overlay-cta {
+      display: flex; align-items: center; gap: 0.4rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--amber);
+      letter-spacing: 0.05em;
+    }
+    .card-body { padding: 1.2rem; }
+    .card-tag {
+      display: inline-block;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--amber);
+      margin-bottom: 0.4rem;
+    }
+    .card-title { font-size: 1rem; font-weight: 600; color: var(--white); line-height: 1.3; }
+    .card-desc { font-size: 0.82rem; color: var(--grey-2); margin-top: 0.4rem; line-height: 1.5;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-img-count {
+      position: absolute; top: 1rem; right: 1rem;
+      background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.7rem; font-weight: 600; color: var(--grey-2);
+    }
+
+    /* ============================================================
+       CONTACT
+    ============================================================ */
+    #contact {
+      background: linear-gradient(180deg, var(--bg) 0%, #060606 100%);
+      text-align: center;
+    }
+    .contact-inner { max-width: 640px; margin: 0 auto; }
+    .contact-email {
+      font-size: clamp(1.2rem, 3vw, 2rem); font-weight: 700;
+      color: var(--white); text-decoration: none;
+      border-bottom: 2px solid var(--amber);
+      padding-bottom: 0.1em;
+      transition: color var(--transition);
+      display: inline-block; margin: 1.5rem 0;
+    }
+    .contact-email:hover { color: var(--amber); }
+    .contact-socials { display: flex; gap: 1.2rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap; }
+    .social-link {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.6rem 1.2rem;
+      border: 1px solid var(--border); border-radius: 8px;
+      font-size: 0.85rem; font-weight: 500; color: var(--grey-2);
+      text-decoration: none; background: var(--bg-card);
+      transition: all var(--transition);
+    }
+    .social-link:hover { border-color: var(--amber); color: var(--amber); background: var(--amber-glow); }
+    .social-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      padding: 2rem 4vw;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    footer p { font-size: 0.82rem; color: var(--grey-3); }
+    footer a { color: var(--amber); text-decoration: none; }
+
+    /* ============================================================
+       MODAL
+    ============================================================ */
+    #modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 1000;
+      display: none;
+      align-items: center; justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    #modal-overlay.open { display: flex; }
+    #modal-overlay.open.visible { opacity: 1; }
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%; max-width: 1000px;
+      max-height: 90vh;
+      overflow: hidden;
+      display: grid; grid-template-columns: 1fr 380px;
+      position: relative;
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    #modal-overlay.visible .modal { opacity: 1; transform: translateY(0) scale(1); }
+    .modal-gallery {
+      background: #0d0d0d;
+      position: relative;
+      overflow: hidden;
+      min-height: 440px;
+    }
+    .modal-gallery-main {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: opacity 0.3s;
+      max-height: 70vh;
+    }
+    .modal-nav-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 40px; height: 40px;
+      background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+      border: 1px solid var(--border); border-radius: 50%;
+      color: var(--white); cursor: pointer; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition); z-index: 2;
+    }
+    .modal-nav-btn:hover { border-color: var(--amber); color: var(--amber); }
+    .modal-prev { left: 1rem; }
+    .modal-next { right: 1rem; }
+    .modal-counter {
+      position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%);
+      background: rgba(0,0,0,0.7); backdrop-filter: blur(8px);
+      border: 1px solid var(--border); border-radius: 100px;
+      padding: 0.3rem 0.8rem; font-size: 0.75rem; color: var(--grey-2);
+    }
+    .modal-sidebar {
+      padding: 2rem; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 1.5rem;
+      border-left: 1px solid var(--border);
+    }
+    .modal-tag { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); }
+    .modal-title { font-size: 1.5rem; font-weight: 700; color: var(--white); line-height: 1.2; }
+    .modal-desc { font-size: 0.9rem; color: var(--grey-2); line-height: 1.7; }
+    .modal-section-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey-3); margin-bottom: 0.4rem; }
+    .modal-thumbnails { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .modal-thumb {
+      width: 60px; height: 45px; border-radius: 6px;
+      overflow: hidden; border: 2px solid transparent;
+      cursor: pointer; transition: border-color var(--transition);
+      flex-shrink: 0;
+    }
+    .modal-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-thumb.active { border-color: var(--amber); }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--bg); border: 1px solid var(--border);
+      color: var(--white); cursor: pointer; font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition); z-index: 10;
+    }
+    .modal-close:hover { background: var(--grey-4); border-color: var(--grey-3); }
+
+    /* ============================================================
+       ANIMATIONS - Initial states
+    ============================================================ */
+    .reveal-up,
+    .stagger-item {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    body.is-enhanced .reveal-up,
+    body.is-enhanced .stagger-item {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    body.is-enhanced .reveal-up.is-visible,
+    body.is-enhanced .stagger-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .project-grid { grid-template-columns: repeat(2, 1fr); }
+      .modal { grid-template-columns: 1fr; max-height: 90vh; }
+      .modal-gallery { min-height: 300px; }
+      .modal-sidebar { border-left: none; border-top: 1px solid var(--border); }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    }
+    @media (max-width: 768px) {
+      #hero { grid-template-columns: 1fr; text-align: center; padding-top: 6rem; }
+      .hero-content { order: 2; padding-top: 0; }
+      .hero-visual { order: 1; padding-top: 0.5rem; align-self: auto; }
+      .hero-image-shell { width: min(280px, 70vw); }
+      .hero-image-wrapper { aspect-ratio: 3/4; }
+      .hero-subtitle { margin: 0 auto 2rem; }
+      .hero-actions { justify-content: center; }
+      .hero-eyebrow { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .project-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .nav-links.menu-open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 64px; left: 0; right: 0;
+        background: rgba(8,8,8,0.98);
+        padding: 1.5rem 4vw; border-bottom: 1px solid rgba(255,255,255,0.07);
+        z-index: 99; gap: 1.2rem;
+      }
+      .nav-hamburger { display: flex; }
+      footer { justify-content: center; text-align: center; }
+      #modal-overlay { padding: 1rem; }
+    }
+    @media (max-width: 480px) {
+      section { padding: 4rem 5vw; }
+      h1 { font-size: 2.4rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal-up,
+      .stagger-item,
+      body.is-enhanced .reveal-up,
+      body.is-enhanced .stagger-item {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">
+      <div class="nav-logo-mark">HB</div>
+      <span>Harsha Bodduna</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Collections</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid-lines"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">Based in Hyderabad, India</div>
+
+      <h1 class="hero-title">
+        <span class="word">Harsha</span><br>
+        <span class="word" style="color:var(--amber)">Bodduna</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Designer, motion creative, and visual storyteller crafting ideas people feel, not just see.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary">View Collections ↓</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="stat-number">9</div>
+          <div class="stat-label">Portfolio Categories</div>
+        </div>
+        <div>
+          <div class="stat-number">55</div>
+          <div class="stat-label">Portfolio Images</div>
+        </div>
+        <div>
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Creative Ideas</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-image-shell">
+        <div class="hero-image-glow"></div>
+        <div class="hero-image-wrapper">
+          <img src="hero-harsha.jpeg" alt="Portrait of Harsha Bodduna" loading="eager" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       ABOUT
+  ============================================================ -->
+  <section id="about">
+    <div class="section-header reveal-up">
+      <div class="section-tag">About Me</div>
+      <h2 class="section-title">Design. Motion. <span class="amber">Story.</span></h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text reveal-up">
+        <p>
+          I don't just design visuals — <span>I direct attention</span>.
+        </p>
+        <p>
+          From static designs to dynamic motion, I turn ideas into stories that people feel, not just see. With a filmmaker's eye and a designer's precision, I blend creativity with strategy to create visuals that actually work.
+        </p>
+        <p>
+          Beyond design, I'm an <span>aspiring director, photographer, and film &amp; short-form creator</span> who brings teamwork, focus, and consistency into every collaboration.
+        </p>
+        <p>
+          Open to collaborations, creative roles, and exciting projects. If you're building something meaningful, let's create it together.
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       WORK
+  ============================================================ -->
+  <section id="work">
+    <div class="section-header reveal-up">
+      <div class="section-tag">Portfolio</div>
+      <h2 class="section-title">Collections</h2>
+      <p class="section-subtitle">Browse the categories below and open each collection to view every image inside.</p>
+    </div>
+
+    <!-- ADD NEW GRAPHIC DESIGN SECTIONS HERE -->
+    <div class="portfolio-overview reveal-up">
+      <div class="portfolio-metrics">
+        <span class="portfolio-metric">9 categories</span>
+        <span class="portfolio-metric">55 images</span>
+        <span class="portfolio-metric">Archive rebuilt</span>
+      </div>
+      <div class="portfolio-pills audio-preview-target">
+        <a class="portfolio-pill" href="#collection-logos">Logos <span>12</span></a>
+        <a class="portfolio-pill" href="#collection-book-cover">Book Covers <span>2</span></a>
+        <a class="portfolio-pill" href="#collection-brochures">Brochures <span>6</span></a>
+        <a class="portfolio-pill" href="#collection-posters">Posters <span>3</span></a>
+        <a class="portfolio-pill" href="#collection-social-media-posters">Social Media Posters <span>17</span></a>
+        <a class="portfolio-pill" href="#collection-illustrations">Illustrations <span>3</span></a>
+        <a class="portfolio-pill" href="#collection-handwork-art">Handwork Art <span>8</span></a>
+        <a class="portfolio-pill" href="#collection-hyderabad-zoological-project">Hyderabad Zoological Project <span>2</span></a>
+        <a class="portfolio-pill" href="#collection-tirumala-tirupati-devasthanam-project">Tirumala Tirupati Devasthanam Project <span>2</span></a>
+      </div>
+    </div>
+
+    <div class="project-grid" id="collections-grid">
+      <div class="project-card collection-card stagger-item" id="collection-logos"
+        data-title="Logos"
+        data-tag="Identity Design"
+        data-desc="Logo explorations, brand marks and presentation mockups crafted for distinctive brand recall."
+        data-images='["archive_assets/logos/01.jpg","archive_assets/logos/02.jpg","archive_assets/logos/03.jpg","archive_assets/logos/04.jpg","archive_assets/logos/06-1.png","archive_assets/logos/08-3.jpg","archive_assets/logos/08.jpg","archive_assets/logos/101010-2.png","archive_assets/logos/101010.jpg","archive_assets/logos/9-3.png","archive_assets/logos/9.png","archive_assets/logos/mockup-01.jpg"]'
+        onclick="openModal(this)">
+        <div class="card-image-wrap collection-image-wrap">
+          <img src="archive_assets/logos/01.jpg" alt="Logos" loading="lazy">
+          <div class="card-overlay"><div class="overlay-cta">Open Collection →</div></div>
+          <span class="card-img-count">12 images</span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Identity Design</span>
+          <h3 class="card-title">Logos</h3>
+          <p class="card-desc">Logo explorations, brand marks and presentation mockups crafted for distinctive brand recall.</p>
+        </div>
+      </div>
+
+      <div class="project-card collection-card stagger-item" id="collection-book-cover"
+        data-title="Book Covers"
+        data-tag="Editorial Design"
+        data-desc="Cover concepts and mockup presentations built to give printed stories a bold visual presence."
+        data-images='["archive_assets/book-cover/50362464-book-mockup-30-copyfdhdfhdf.jpg","archive_assets/book-cover/nov-9503.jpg"]'
+        onclick="openModal(this)">
+        <div class="card-image-wrap collection-image-wrap">
+          <img src="archive_assets/book-cover/50362464-book-mockup-30-copyfdhdfhdf.jpg" alt="Book Covers" loading="lazy">
+          <div class="card-overlay"><div class="overlay-cta">Open Collection →</div></div>
+          <span class="card-img-count">2 images</span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Editorial Design</span>
+          <h3 class="card-title">Book Covers</h3>
+          <p class="card-desc">Cover concepts and mockup presentations built to give printed stories a bold visual presence.</p>
+        </div>
+      </div>
+
+      <div class="project-card collection-card stagger-item" id="collection-brochures"
+        data-title="Brochures"
+        data-tag="Print Collateral"
+        data-desc="Multi-page brochure layouts focused on hierarchy, readability and polished print presentation."
+        data-images='["archive_assets/brochures/01.jpg","archive_assets/brochures/011111.jpg","archive_assets/brochures/022.jpg","archive_assets/brochures/419483398-1e240d4d-3692-4bff-b5f4-c324a7e8dad7-copyytjytj.jpg","archive_assets/brochures/7910668-981-copyhgjhgjhgj.jpg","archive_assets/brochures/ghjjghj.jpg"]'
+        onclick="openModal(this)">
+        <div class="card-image-wrap collection-image-wrap">
+          <img src="archive_assets/brochures/01.jpg" alt="Brochures" loading="lazy">
+          <div class="card-overlay"><div class="overlay-cta">Open Collection →</div></div>
+          <span class="card-img-count">6 images</span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Print Collateral</span>
+          <h3 class="card-title">Brochures</h3>
+          <p class="card-desc">Multi-page brochure layouts focused on hierarchy, readability and polished print presentation.</p>
+        </div>
+      </div>
+
+      <div class="project-card collection-card stagger-item" id="collection-posters"
+        data-title="Posters"
+        data-tag="Poster Design"
+        data-desc="High-impact poster compositions shaped by bold typography, contrast and strong focal imagery."
+        data-images='["archive_assets/posters/01.jpg","archive_assets/posters/02.jpg","archive_assets/posters/03.png"]'
+        onclick="openModal(this)">
+        <div class="card-image-wrap collection-image-wrap">
+          <img src="archive_assets/posters/01.jpg" alt="Posters" loading="lazy">
+          <div class="card-overlay"><div class="overlay-cta">Open Collection →</div></div>
+          <span class="card-img-count">3 images</span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Poster Design</span>
+          <h3 class="card-title">Posters</h3>
+          <p class="card-desc">High-impact poster compositions shaped by bold typography, contrast and strong focal imagery.</p>
+        </div>
+      </div>
+
+      <div class="project-card collection-card stagger-item" id="collection-social-media-posters"
+        data-title="Social Media Posters"
+        data-tag="Digital Campaigns"
+        data-desc="Feed-ready social poster designs built for clarity, attention and fast visual storytelling."
+        data-images='["archive_assets/social-media-posters/01.png","archive_assets/social-media-posters/02.png","archive_assets/social-media-posters/03.png","archive_assets/social-media-posters/04.png","archive_assets/social-media-posters/05.png","archive_assets/social-media-posters/55566666.jpg","archive_assets/social-media-posters/poster-01101.jpg","archive_assets/social-media-posters/screenshot-4489.png","archive_assets/social-media-posters/screenshot-4491.png","archive_assets/social-media-posters/screenshot-4492.png","archive_assets/social-media-posters/screenshot-4493.png","archive_assets/social-media-posters/screenshot-4494.png","archive_assets/social-media-posters/screenshot-4495.png","archive_assets/social-media-posters/screenshot-4496.png","archive_assets/social-media-posters/screenshot-4497.png","archive_assets/social-media-posters/screenshot-4498.png","archive_assets/social-media-posters/screenshot-4502.png"]'
+        onclick="openModal(this)">
+        <div class="card-image-wrap collection-image-wrap">
+          <img src="archive_assets/social-media-posters/01.png" alt="Social Media Posters" loading="lazy">
+          <div class="card-overlay"><div class="overlay-cta">Open Collection →</div></div>
+          <span class="card-img-count">17 images</span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Digital Campaigns</span>
+          <h3 class="card-title">Social Media Posters</h3>
+          <p class="card-desc">Feed-ready social poster designs built for clarity, attention and fast visual storytelling.</p>
+        </div>
+      </div>
+
+      <div class="project-card collection-card stagger-item" id="collection-illustrations"
+        data-title="Illustrations"
+        data-tag="Illustration"
+        data-desc="Stylized illustration work exploring color, character and expressive visual composition."
+        data-images='["archive_assets/illustrations/01.jpg","archive_assets/illustrations/02.jpg","archive_assets/illustrations/03.jpg"]'
+        onclick="openModal(this)">
+        <div class="card-image-wrap collection-image-wrap">
+          <img src="archive_assets/illustrations/01.jpg" alt="Illustrations" loading="lazy">
+          <div class="card-overlay"><div class="overlay-cta">Open Collection →</div></div>
+          <span class="card-img-count">3 images</span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Illustration</span>
+          <h3 class="card-title">Illustrations</h3>
+          <p class="card-desc">Stylized illustration work exploring color, character and expressive visual composition.</p>
+        </div>
+      </div>
+
+      <div class="project-card collection-card stagger-item" id="collection-handwork-art"
+        data-title="Handwork Art"
+        data-tag="Handcrafted Work"
+        data-desc="Handmade and hand-drawn artwork with texture-rich detail and a more tactile creative process."
+        data-images='["archive_assets/handwork-art/01.jpg","archive_assets/handwork-art/0222222.jpg","archive_assets/handwork-art/03333.jpg","archive_assets/handwork-art/0444444.jpg","archive_assets/handwork-art/0555555555.jpg","archive_assets/handwork-art/06666666666666666666.jpg","archive_assets/handwork-art/0777777777777.jpg","archive_assets/handwork-art/screenshot-4503.png"]'
+        onclick="openModal(this)">
+        <div class="card-image-wrap collection-image-wrap">
+          <img src="archive_assets/handwork-art/01.jpg" alt="Handwork Art" loading="lazy">
+          <div class="card-overlay"><div class="overlay-cta">Open Collection →</div></div>
+          <span class="card-img-count">8 images</span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Handcrafted Work</span>
+          <h3 class="card-title">Handwork Art</h3>
+          <p class="card-desc">Handmade and hand-drawn artwork with texture-rich detail and a more tactile creative process.</p>
+        </div>
+      </div>
+
+      <div class="project-card collection-card stagger-item" id="collection-hyderabad-zoological-project"
+        data-title="Hyderabad Zoological Project"
+        data-tag="Project Collection"
+        data-desc="Selected visuals prepared for the Hyderabad zoological project with a themed, project-led approach."
+        data-images='["archive_assets/hyderabad-zoological-project/01.jpg","archive_assets/hyderabad-zoological-project/02.jpg"]'
+        onclick="openModal(this)">
+        <div class="card-image-wrap collection-image-wrap">
+          <img src="archive_assets/hyderabad-zoological-project/01.jpg" alt="Hyderabad Zoological Project" loading="lazy">
+          <div class="card-overlay"><div class="overlay-cta">Open Collection →</div></div>
+          <span class="card-img-count">2 images</span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Project Collection</span>
+          <h3 class="card-title">Hyderabad Zoological Project</h3>
+          <p class="card-desc">Selected visuals prepared for the Hyderabad zoological project with a themed, project-led approach.</p>
+        </div>
+      </div>
+
+      <div class="project-card collection-card stagger-item" id="collection-tirumala-tirupati-devasthanam-project"
+        data-title="Tirumala Tirupati Devasthanam Project"
+        data-tag="Large-Format Project"
+        data-desc="Large-scale devotional and environmental artwork developed for the Tirumala Tirupati Devasthanam project."
+        data-images='["archive_assets/tirumala-tirupati-devasthanam-project/t-1-ppp.jpg","archive_assets/tirumala-tirupati-devasthanam-project/t-1st-floor-2222-ppp.jpg"]'
+        onclick="openModal(this)">
+        <div class="card-image-wrap collection-image-wrap">
+          <img src="archive_assets/tirumala-tirupati-devasthanam-project/t-1-ppp.jpg" alt="Tirumala Tirupati Devasthanam Project" loading="lazy">
+          <div class="card-overlay"><div class="overlay-cta">Open Collection →</div></div>
+          <span class="card-img-count">2 images</span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Large-Format Project</span>
+          <h3 class="card-title">Tirumala Tirupati Devasthanam Project</h3>
+          <p class="card-desc">Large-scale devotional and environmental artwork developed for the Tirumala Tirupati Devasthanam project.</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       CONTACT
+  ============================================================ -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="section-tag" style="justify-content:center">Get In Touch</div>
+      <h2 class="section-title reveal-up">Let's work <span class="amber">together.</span></h2>
+      <p class="reveal-up" style="margin-top:1rem;font-size:1.05rem;">
+        Open to collaborations, creative roles, and exciting projects. If you're building something meaningful, let's create it together.
+      </p>
+
+      <div class="contact-socials reveal-up" style="justify-content:center;flex-wrap:wrap;gap:0.8rem;">
+        <a href="mailto:boddunaharsha15@gmail.com" class="social-link">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px;flex-shrink:0">
+            <rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/>
+            <path d="M2 7l10 7 10-7" stroke="currentColor" stroke-width="1.8" fill="none"/>
+          </svg>
+          Mail
+        </a>
+        <a href="tel:+917731865139" class="social-link">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px;flex-shrink:0">
+            <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C9.6 21 3 14.4 3 6c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z" stroke="currentColor" stroke-width="1.8" fill="none"/>
+          </svg>
+          Mobile
+        </a>
+        <a href="https://wa.me/917731865139" target="_blank" class="social-link">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px;flex-shrink:0">
+            <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.41A9.96 9.96 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" stroke="currentColor" stroke-width="1.8" fill="none"/>
+            <path d="M8.5 9.5c0-.5.4-1 .9-1 .2 0 .4.1.5.3l1 2.2c.1.2.1.4 0 .6l-.6.8c.5 1 1.4 1.9 2.4 2.4l.8-.6c.2-.1.4-.1.6 0l2.2 1c.2.1.3.3.3.5 0 .5-.4.9-.9.9C11.6 16 8 12.4 8.5 9.5z" stroke="currentColor" stroke-width="1.4" fill="none"/>
+          </svg>
+          WhatsApp
+        </a>
+        <a href="https://www.linkedin.com/in/harsha-bodduna-07a307238?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" class="social-link">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px;flex-shrink:0">
+            <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.8" fill="none"/>
+            <circle cx="8" cy="8" r="1.2" fill="currentColor"/>
+            <path d="M8 11v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M12 17v-3.1c0-1.5.8-2.4 2.1-2.4 1.3 0 1.9.8 1.9 2.4V17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M16 13.8V17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          LinkedIn
+        </a>
+        <a href="https://www.instagram.com/beyond_haus?igsh=MWg0emNxdzZrOHFyMQ==" target="_blank" class="social-link">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:18px;height:18px;flex-shrink:0">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="currentColor" stroke-width="1.8" fill="none"/>
+            <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8" fill="none"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+          </svg>
+          Instagram
+        </a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <p>© 2026 Harsha Bodduna. All rights reserved.</p>
+    <p>Designed &amp; Developed by <a href="mailto:boddunaharsha15@gmail.com">Harsha Bodduna</a></p>
+  </footer>
+
+  <!-- ============================================================
+       MODAL
+  ============================================================ -->
+  <div id="modal-overlay" role="dialog" aria-modal="true" aria-label="Project details" onclick="closeModalOnOverlay(event)">
+    <div class="modal" id="modal">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close modal">✕</button>
+
+      <!-- Left: Gallery -->
+      <div class="modal-gallery">
+        <img id="modal-main-img" class="modal-gallery-main" src="" alt="Project image">
+        <button class="modal-nav-btn modal-prev" onclick="modalNav(-1)" aria-label="Previous image">←</button>
+        <button class="modal-nav-btn modal-next" onclick="modalNav(1)" aria-label="Next image">→</button>
+        <div class="modal-counter" id="modal-counter">1 / 1</div>
+      </div>
+
+      <!-- Right: Details -->
+      <div class="modal-sidebar">
+        <div>
+          <div class="modal-tag" id="modal-tag"></div>
+          <div class="modal-title" id="modal-title"></div>
+        </div>
+        <p class="modal-desc" id="modal-desc"></p>
+        <div>
+          <div class="modal-section-label" style="margin-bottom:0.6rem">Images</div>
+          <div class="modal-thumbnails" id="modal-thumbs"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script>
+    // Register GSAP plugins immediately
+    gsap.registerPlugin(ScrollTrigger);
+
+    // ============================================================
+    // LENIS SMOOTH SCROLL — Single RAF via GSAP ticker only
+    // ============================================================
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    });
+    // Only use GSAP ticker — DO NOT also use a separate requestAnimationFrame loop
+    gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+
+    // ============================================================
+    // SCROLL PROGRESS BAR
+    // ============================================================
+    const progressBar = document.getElementById('scroll-progress');
+    lenis.on('scroll', ({ progress }) => {
+      if (progressBar) progressBar.style.width = (progress * 100) + '%';
+    });
+
+    // ============================================================
+    // CUSTOM CURSOR
+    // ============================================================
+    const cursor = document.getElementById('cursor');
+    const follower = document.getElementById('cursor-follower');
+    const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (cursor && follower && hasFinePointer) {
+      let mouseX = 0;
+      let mouseY = 0;
+      const moveCursorX = gsap.quickTo(cursor, 'x', { duration: 0.06, ease: 'none' });
+      const moveCursorY = gsap.quickTo(cursor, 'y', { duration: 0.06, ease: 'none' });
+      const moveFollowerX = gsap.quickTo(follower, 'x', { duration: 0.18, ease: 'power2.out' });
+      const moveFollowerY = gsap.quickTo(follower, 'y', { duration: 0.18, ease: 'power2.out' });
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        moveCursorX(mouseX);
+        moveCursorY(mouseY);
+        moveFollowerX(mouseX);
+        moveFollowerY(mouseY);
+      }, { passive: true });
+
+      document.querySelectorAll('a, button, .project-card').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          gsap.to(cursor, { scale: 3, duration: 0.24, overwrite: 'auto' });
+          gsap.to(follower, { scale: 1.5, opacity: 0.3, duration: 0.24, overwrite: 'auto' });
+        });
+        el.addEventListener('mouseleave', () => {
+          gsap.to(cursor, { scale: 1, duration: 0.24, overwrite: 'auto' });
+          gsap.to(follower, { scale: 1, opacity: 1, duration: 0.24, overwrite: 'auto' });
+        });
+      });
+    }
+
+    // ============================================================
+    // CARD 3D TILT
+    // ============================================================
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width  - 0.5;
+        const y = (e.clientY - r.top)  / r.height - 0.5;
+        gsap.to(card, {
+          rotateX: -y * 10,
+          rotateY:  x * 10,
+          transformPerspective: 800,
+          ease: 'power2.out',
+          duration: 0.4,
+          overwrite: 'auto'
+        });
+      });
+      card.addEventListener('mouseleave', () => {
+        gsap.to(card, { rotateX: 0, rotateY: 0, duration: 0.6, ease: 'power3.out', overwrite: 'auto' });
+      });
+    });
+
+    // ============================================================
+    // MAGNETIC BUTTONS (primary CTA + nav CTA)
+    // ============================================================
+    document.querySelectorAll('.btn-primary, .nav-cta').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width  / 2) * 0.35;
+        const y = (e.clientY - r.top  - r.height / 2) * 0.35;
+        gsap.to(btn, { x, y, duration: 0.3, ease: 'power2.out', overwrite: 'auto' });
+      });
+      btn.addEventListener('mouseleave', () => {
+        gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.5)', overwrite: 'auto' });
+      });
+    });
+
+    // ============================================================
+    // STAT COUNTER ANIMATION
+    // ============================================================
+    document.querySelectorAll('.stat-number').forEach(el => {
+      // stat-number contains a text node + optional <span class="amber">
+      const textNode = [...el.childNodes].find(n => n.nodeType === 3 && n.textContent.trim() !== '');
+      if (!textNode) return;
+      const raw    = textNode.textContent.trim();
+      const target = parseFloat(raw);
+      if (isNaN(target)) return;
+
+      const obj = { val: 0 };
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 90%',
+        once: true,
+        onEnter: () => {
+          gsap.to(obj, {
+            val: target, duration: 1.6, ease: 'power2.out',
+            onUpdate: () => {
+              textNode.textContent = Number.isInteger(target)
+                ? Math.round(obj.val)
+                : obj.val.toFixed(1);
+            }
+          });
+        }
+      });
+    });
+
+    // ============================================================
+    // NAVBAR — scroll effect + scroll-spy active state
+    // ============================================================
+    const navbar = document.getElementById('navbar');
+    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    const sections = ['hero', 'about', 'work', 'contact'];
+
+    function updateNavActive() {
+      const scrollY = window.scrollY;
+      const windowH = window.innerHeight;
+      let current = 'hero';
+
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= windowH * 0.4) current = id;
+      });
+
+      navLinks.forEach(a => {
+        a.classList.remove('nav-active');
+        const href = a.getAttribute('href').replace('#', '');
+        if (href === current) a.classList.add('nav-active');
+      });
+
+      navbar.classList.toggle('scrolled', (window.scrollY || 0) > 50);
+    }
+
+    // Use both lenis scroll event and window scroll for reliability
+    lenis.on('scroll', updateNavActive);
+    window.addEventListener('scroll', updateNavActive, { passive: true });
+    updateNavActive();
+
+    // ============================================================
+    // GSAP ANIMATIONS
+    // ============================================================
+
+    function animateIfPresent(selector, fromVars, toVars) {
+      const targets = gsap.utils.toArray(selector);
+      if (!targets.length) return;
+      gsap.fromTo(targets, fromVars, toVars);
+    }
+
+    // Hero text reveal — word by word
+    animateIfPresent('.hero-title .word',
+      { y: 60, opacity: 0 },
+      { y: 0, opacity: 1, stagger: 0.12, duration: 1, ease: 'power4.out', delay: 0.3 }
+    );
+    animateIfPresent('.hero-eyebrow', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.8, delay: 0.1 });
+    animateIfPresent('.hero-subtitle', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.9, delay: 0.7 });
+    animateIfPresent('.hero-actions', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, delay: 0.9 });
+    animateIfPresent('.hero-stats', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, delay: 1.1 });
+    animateIfPresent('.hero-image-wrapper',
+      { opacity: 0, scale: 0.92, x: 40 },
+      { opacity: 1, scale: 1, x: 0, duration: 1.2, ease: 'power3.out', delay: 0.5 }
+    );
+
+    // ============================================================
+    // HERO VIDEO — autoplay muted, sound toggle unmutes the track
+    // ============================================================
+    const heroVideo = document.querySelector('.hero-video');
+    const soundBtn  = document.getElementById('sound-toggle');
+    const iconMuted = document.getElementById('icon-muted');
+    const iconSound = document.getElementById('icon-sound');
+
+    if (heroVideo) {
+      heroVideo.muted  = true;
+      heroVideo.volume = 1;
+      heroVideo.play().catch(() => {});
+    }
+
+    if (soundBtn && heroVideo) {
+      soundBtn.addEventListener('click', () => {
+        const willUnmute = heroVideo.muted;
+
+        if (willUnmute) {
+          // Unmute: fade volume in smoothly via a quick JS ramp
+          heroVideo.muted  = false;
+          heroVideo.volume = 0;
+          let vol = 0;
+          const fadeIn = setInterval(() => {
+            vol = Math.min(1, vol + 0.05);
+            heroVideo.volume = vol;
+            if (vol >= 1) clearInterval(fadeIn);
+          }, 30);
+          iconMuted.style.display = 'none';
+          iconSound.style.display = '';
+          soundBtn.classList.add('unmuted');
+        } else {
+          // Mute: fade volume out then mute
+          let vol = heroVideo.volume;
+          const fadeOut = setInterval(() => {
+            vol = Math.max(0, vol - 0.07);
+            heroVideo.volume = vol;
+            if (vol <= 0) {
+              clearInterval(fadeOut);
+              heroVideo.muted = true;
+            }
+          }, 25);
+          iconMuted.style.display = '';
+          iconSound.style.display = 'none';
+          soundBtn.classList.remove('unmuted');
+        }
+
+        gsap.fromTo(soundBtn, { scale: 0.82 }, { scale: 1, duration: 0.4, ease: 'back.out(2.5)' });
+      });
+    }
+
+    // Mute when tab is hidden, restore on return
+    document.addEventListener('visibilitychange', () => {
+      if (!heroVideo) return;
+      if (document.hidden) heroVideo.volume = 0;
+      else if (!heroVideo.muted) heroVideo.volume = 1;
+    });
+
+    // Scroll-triggered: reveal-up elements
+    gsap.utils.toArray('.reveal-up').forEach(el => {
+      gsap.fromTo(el,
+        { opacity: 0, y: 50 },
+        {
+          opacity: 1, y: 0, duration: 0.9, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+        }
+      );
+    });
+
+    // Staggered grid items
+    function animateGrid(gridId) {
+      const items = document.querySelectorAll('#' + gridId + ' .stagger-item');
+      if (!items.length) return;
+      gsap.fromTo(items,
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1, y: 0, stagger: 0.1, duration: 0.7, ease: 'power3.out',
+          scrollTrigger: { trigger: '#' + gridId, start: 'top 82%', toggleActions: 'play none none none' }
+        }
+      );
+    }
+    animateGrid('collections-grid');
+    // Parallax hero background
+    if (document.querySelector('.hero-bg')) {
+      gsap.to('.hero-bg', {
+        y: 80,
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1.5 }
+      });
+    }
+
+    // ============================================================
+    // MODAL
+    // ============================================================
+    let modalImages = [];
+    let modalCurrentIndex = 0;
+
+    function openModal(card) {
+      const title  = card.dataset.title || '';
+      const tag    = card.dataset.tag || '';
+      const desc   = card.dataset.desc || '';
+      const story  = card.dataset.story || '';
+      const link   = card.dataset.link || '';
+      let images = [];
+      try { images = JSON.parse(card.dataset.images || '[]'); }
+      catch(e) { images = []; }
+      if (!Array.isArray(images)) images = [];
+      if (!images.length) {
+        const coverImage = card.querySelector('img');
+        if (coverImage && coverImage.getAttribute('src')) {
+          images = [coverImage.getAttribute('src')];
+        }
+      }
+
+      modalImages = images;
+      modalCurrentIndex = 0;
+
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-tag').textContent = tag;
+      document.getElementById('modal-desc').textContent = desc;
+
+      const storyWrap = document.getElementById('modal-story-wrap');
+      const storyEl = document.getElementById('modal-story');
+      if (storyWrap && storyEl) {
+        if (story) {
+          storyEl.textContent = story;
+          storyWrap.style.display = 'block';
+        } else {
+          storyWrap.style.display = 'none';
+        }
+      }
+
+      const linkBtn = document.getElementById('modal-link-btn');
+      if (linkBtn) {
+        if (link) {
+          linkBtn.href = link;
+          linkBtn.style.display = 'inline-flex';
+        } else {
+          linkBtn.style.display = 'none';
+        }
+      }
+
+      const thumbsContainer = document.getElementById('modal-thumbs');
+      thumbsContainer.innerHTML = '';
+      images.forEach((src, i) => {
+        const div = document.createElement('div');
+        div.className = 'modal-thumb' + (i === 0 ? ' active' : '');
+        div.onclick = () => setModalImage(i);
+        const img = document.createElement('img');
+        img.src = src; img.alt = 'Image ' + (i+1);
+        div.appendChild(img);
+        thumbsContainer.appendChild(div);
+      });
+
+      setModalImage(0);
+
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.add('open');
+      requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.add('visible')));
+      document.body.style.overflow = 'hidden';
+      if (lenis) lenis.stop();
+
+      gsap.fromTo('#modal', { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' });
+    }
+
+    function setModalImage(index) {
+      if (!modalImages.length) {
+        const img = document.getElementById('modal-main-img');
+        img.removeAttribute('src');
+        document.getElementById('modal-counter').textContent = '0 / 0';
+        return;
+      }
+
+      if (index < 0) index = modalImages.length - 1;
+      if (index >= modalImages.length) index = 0;
+      modalCurrentIndex = index;
+
+      const img = document.getElementById('modal-main-img');
+      gsap.to(img, { opacity: 0, duration: 0.15, onComplete: () => {
+        img.src = modalImages[index];
+        gsap.to(img, { opacity: 1, duration: 0.2 });
+      }});
+
+      document.getElementById('modal-counter').textContent = (index + 1) + ' / ' + modalImages.length;
+
+      document.querySelectorAll('.modal-thumb').forEach((t, i) => {
+        t.classList.toggle('active', i === index);
+      });
+
+      const navPrev = document.querySelector('.modal-prev');
+      const navNext = document.querySelector('.modal-next');
+      if (navPrev) navPrev.style.display = modalImages.length <= 1 ? 'none' : 'flex';
+      if (navNext) navNext.style.display = modalImages.length <= 1 ? 'none' : 'flex';
+    }
+
+    function modalNav(direction) { setModalImage(modalCurrentIndex + direction); }
+
+    function closeModal() {
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.remove('visible');
+      gsap.to('#modal', { opacity: 0, scale: 0.95, duration: 0.25, onComplete: () => {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+        if (lenis) lenis.start();
+      }});
+    }
+
+    function closeModalOnOverlay(e) {
+      if (e.target === document.getElementById('modal-overlay')) closeModal();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const overlay = document.getElementById('modal-overlay');
+      if (!overlay.classList.contains('open')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowRight') modalNav(1);
+      if (e.key === 'ArrowLeft') modalNav(-1);
+    });
+
+    // ============================================================
+    // SMOOTH SCROLL FOR NAV LINKS
+    // ============================================================
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    const href = a.getAttribute('href');
+    if (href === '#') return;
+    const target = document.querySelector(href);
+    if (target) {
+      if (a.classList.contains('portfolio-pill') && target.classList.contains('collection-card')) {
+        e.preventDefault();
+        openModal(target);
+        return;
+      }
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: -80, duration: 1.4 });
+    }
+  });
+});
+
+    // ============================================================
+    // MOBILE MENU — class-based, no fragile style.display check
+    // ============================================================
+    function toggleMobileMenu() {
+      const links = document.querySelector('.nav-links');
+      const bars  = document.querySelectorAll('.nav-hamburger span');
+      if (!links) return;
+      const isOpen = links.classList.contains('menu-open');
+      if (isOpen) {
+        links.classList.remove('menu-open');
+        gsap.to(bars[0], { rotation: 0,  y: 0, duration: 0.25 });
+        gsap.to(bars[1], { opacity: 1,      duration: 0.2  });
+        gsap.to(bars[2], { rotation: 0,  y: 0, duration: 0.25 });
+      } else {
+        links.classList.add('menu-open');
+        gsap.to(bars[0], { rotation: 45,  y: 7,  duration: 0.25 });
+        gsap.to(bars[1], { opacity: 0,           duration: 0.15 });
+        gsap.to(bars[2], { rotation: -45, y: -7, duration: 0.25 });
+      }
+    }
+
+    // Close menu when a nav link is clicked
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => {
+        const links = document.querySelector('.nav-links');
+        const bars  = document.querySelectorAll('.nav-hamburger span');
+        if (links && links.classList.contains('menu-open')) {
+          links.classList.remove('menu-open');
+          gsap.to(bars[0], { rotation: 0, y: 0,  duration: 0.2 });
+          gsap.to(bars[1], { opacity: 1,          duration: 0.15 });
+          gsap.to(bars[2], { rotation: 0, y: 0,  duration: 0.2 });
+        }
+      });
+    });
+
+  </script>
+
+
+  <!--
+  ================================================================
+  MAINTENANCE GUIDE — How to update this portfolio
+  ================================================================
+
+  FOLDER STRUCTURE:
+  portfolio.html         ← this file
+  archive_assets/        ← imported portfolio categories and images
+    logos/
+    brochures/
+    ... (all other category folders)
+
+  ─────────────────────────────────────────
+  HOW TO ADD A NEW GRAPHIC DESIGN SECTION:
+  ─────────────────────────────────────────
+  1. Add your image(s) to the folder you want to use inside archive_assets/
+  2. Find the comment "ADD NEW GRAPHIC DESIGN SECTIONS HERE" in the HTML
+  3. Add a section heading and a project grid for that category
+  4. For each project card, update:
+     - data-title: Project name
+     - data-tag: Section/category name
+     - data-desc: Full description for the modal
+     - data-images: JSON array of image paths
+     - img src: cover image
+     - card-img-count: number of images
+     - card-title: display title
+     - card-desc: short preview copy
+
+  ─────────────────────────────────────────
+  UPDATING PERSONAL
+  ─────────────────────────────────────────
+  Update hero text, about copy, stats, contact links, and footer content as needed.
+  Replace the placeholder inside #work with your new sections and project cards.
+  ================================================================
+  -->
+</body>
+</html>
